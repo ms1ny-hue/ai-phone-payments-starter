@@ -1,0 +1,32 @@
+{
+  "tool_config": {
+    "type": "webhook",
+    "name": "check_payment",
+    "description": "Asks Stripe whether the bill is paid. Always call it before you say anything about a payment that went through. Call it again after a short wait if it says not_paid_yet.",
+    "response_timeout_secs": 20,
+    "interruption_mode": "disable_during_tool",
+    "pre_tool_speech": "force",
+    "api_schema": {
+      "url": "PUBLIC_URL/tools/check_payment",
+      "method": "POST",
+      "content_type": "application/json",
+      "request_headers": {
+        "x-tool-secret": {
+          "secret_id": "SECRET_ID"
+        }
+      },
+      "request_body_schema": {
+        "type": "object",
+        "required": [
+          "conversation"
+        ],
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "dynamic_variable": "system__conversation_id"
+          }
+        }
+      }
+    }
+  }
+}

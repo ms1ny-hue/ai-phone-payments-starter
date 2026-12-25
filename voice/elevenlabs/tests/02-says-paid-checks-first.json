@@ -1,0 +1,18 @@
+{
+  "type": "tool",
+  "name": "Checks before it says paid",
+  "chat_history": [
+    {
+      "role": "user",
+      "message": "Okay, I got the text and I paid.",
+      "time_in_call_secs": 0
+    }
+  ],
+  "tool_call_parameters": {
+    "referenced_tool": {
+      "id": "TOOL:check_payment",
+      "type": "webhook"
+    },
+    "parameters": []
+  }
+}

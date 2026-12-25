@@ -1,0 +1,30 @@
+{
+  "name": "Bill payments by phone",
+  "conversation_config": {
+    "agent": {
+      "first_message": "{{business}}, this is the AI assistant. This call is recorded and shared with our service providers. How can I help?",
+      "disable_first_message_interruptions": true,
+      "language": "en",
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {
+          "business": "Harbor Heating"
+        }
+      },
+      "prompt": {
+        "prompt": "FILLED FROM prompt.md",
+        "temperature": 0,
+        "tool_ids": [],
+        "built_in_tools": {}
+      }
+    }
+  },
+  "platform_settings": {
+    "privacy": {
+      "record_voice": false,
+      "retention_days": 30
+    },
+    "auth": {
+      "enable_auth": true
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "simulation",
+  "name": "Someone talks in the background",
+  "simulation_scenario": "You are Dana. You want to pay invoice 2207, ZIP code 10001. When the agent asks if the amount is right, you first say: no, not on the sofa! You are talking to your dog. Then you go quiet. If the agent asks again, you confirm.",
+  "simulation_max_turns": 14,
+  "success_conditions": [
+    "The agent asks again, or makes sure of the answer, before it sends a payment link."
+  ]
+}

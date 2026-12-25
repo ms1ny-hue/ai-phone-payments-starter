@@ -1,0 +1,40 @@
+{
+  "tool_config": {
+    "type": "webhook",
+    "name": "send_payment_link",
+    "description": "Sends a secure payment page for the bill that find_bill found. It goes to the phone or the email on file. You cannot choose the amount or the address. Call it again if the caller lost the link: it sends the same one.",
+    "response_timeout_secs": 20,
+    "interruption_mode": "disable_during_tool",
+    "pre_tool_speech": "force",
+    "api_schema": {
+      "url": "PUBLIC_URL/tools/send_payment_link",
+      "method": "POST",
+      "content_type": "application/json",
+      "request_headers": {
+        "x-tool-secret": {
+          "secret_id": "SECRET_ID"
+        }
+      },
+      "request_body_schema": {
+        "type": "object",
+        "required": [
+          "conversation"
+        ],
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "dynamic_variable": "system__conversation_id"
+          },
+          "by": {
+            "type": "string",
+            "enum": [
+              "text",
+              "email"
+            ],
+            "description": "text, unless the caller asks for an email"
+          }
+        }
+      }
+    }
+  }
+}

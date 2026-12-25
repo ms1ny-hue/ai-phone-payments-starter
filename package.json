@@ -1,0 +1,24 @@
+{
+  "name": "ai-phone-payments-starter",
+  "version": "1.0.0",
+  "description": "Let an AI take a payment on the phone without hearing a card number. Works with any voice tool that can call a web address.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "demo": "node demo.mjs",
+    "test": "node --test test/*.test.mjs",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "check": "node --env-file-if-exists=.env voice/elevenlabs/setup.mjs",
+    "setup": "node --env-file-if-exists=.env voice/elevenlabs/setup.mjs --create"
+  },
+  "dependencies": {
+    "stripe": "^23.4.0"
+  },
+  "devDependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.86.0"
+  }
+}

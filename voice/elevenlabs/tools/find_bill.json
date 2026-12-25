@@ -1,0 +1,46 @@
+{
+  "tool_config": {
+    "type": "webhook",
+    "name": "find_bill",
+    "description": "Finds the caller's bill. Call it once you have both the invoice number and the ZIP code. Do not talk about any bill before it answers.",
+    "response_timeout_secs": 20,
+    "interruption_mode": "disable_during_tool",
+    "pre_tool_speech": "auto",
+    "api_schema": {
+      "url": "PUBLIC_URL/tools/find_bill",
+      "method": "POST",
+      "content_type": "application/json",
+      "request_headers": {
+        "x-tool-secret": {
+          "secret_id": "SECRET_ID"
+        }
+      },
+      "request_body_schema": {
+        "type": "object",
+        "required": [
+          "conversation",
+          "invoice",
+          "zip"
+        ],
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "dynamic_variable": "system__conversation_id"
+          },
+          "caller": {
+            "type": "string",
+            "dynamic_variable": "system__caller_id"
+          },
+          "invoice": {
+            "type": "string",
+            "description": "The invoice number, digits only, as the caller said it. For example 2207"
+          },
+          "zip": {
+            "type": "string",
+            "description": "The ZIP code on the bill, five digits"
+          }
+        }
+      }
+    }
+  }
+}
